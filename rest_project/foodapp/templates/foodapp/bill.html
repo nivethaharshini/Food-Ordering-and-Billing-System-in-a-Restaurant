@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Bill</title>
+        <style>
+            body {
+                background-color: floralwhite;
+                text-align: center;
+                margin: 0;
+                padding: 20px;
+                font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            }
+            h1 {
+                color: crimson;
+                text-decoration: underline;
+                margin-bottom: 10px;
+            }
+            h2 {
+                color: rgb(216, 42, 77);
+            }
+            th {
+                color: rgb(168, 28, 56);
+                background-color: rgb(237, 173, 88);
+            }
+            table {
+                margin: auto;
+                width: 70%;
+                max-width: 700px;
+                background-color: burlywood;
+                border-collapse: collapse;
+                font-size: 18px;
+            }
+            h3 {
+                text-decoration: double;
+                color: darkred;
+            }
+
+
+            @media screen and (max-width: 600px){
+                table {
+                    width: 100%;
+                    font-size: 14px;
+                }
+                th, td {
+                    padding: 8px;
+                }
+                h1 {
+                    font-size: 24px;
+                }
+                h2 {
+                    font-size: 18px;
+                }
+                h3 {
+                    font-size: 20px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+    <h1>Chicken Corner</h1>
+    <h2>Bill for {{ customer_name }}</h2>
+
+    <table border="1" cellpadding="10" cellspacing="0" style="margin:auto; width:70%; background:white; border-collapse:collapse;">
+        <tr style="background:#ffcc80; font-weight:bold;">
+            <th>Dish</th>
+            <th>Price (₹)</th>
+        </tr>
+
+        {% for item, amount in order_details.items %}
+        <tr>
+            <td>{{ item }}</td>
+            <td>₹{{ amount }}</td>
+        </tr>
+        {% endfor %}
+
+        {% if offer_applied %}
+        <tr style="background:#ffeecc;">
+            <td><strong>{{ offer_applied }}</strong></td>
+            <td><strong>₹{{ offer_price }}</strong></td>
+        </tr>
+        {% endif %}
+
+        <tr style="background:#ffb74d; font-size:20px;">
+            <td><strong>Total Amount</strong></td>
+            <td><strong>₹{{ total }}</strong></td>
+        </tr>
+    </table>
+
+    <br>
+
+    {% if customer_name %}
+    <a href="{% url 'cancel_order' customer_name %}">
+        <button style="background-color: red; color: white; padding: 10px 20px; border:none; border-radius:6px;">
+            Cancel Order
+        </button>
+    </a>
+    {% endif %}
+
+
+    <a href="{{ whatsapp_link }}" target="_blank">
+        <button style="background: green; color:white; padding:10px; border:none;">
+            Share Bill on WhatsApp
+        </button>
+    </a>
+
+    <h3>Thanks for Ordering!</h3>
+
+    </body>
+</html>

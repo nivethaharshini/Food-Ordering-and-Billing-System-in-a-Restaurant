@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kitchen Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: floralwhite;
+            text-align: center;
+            padding-top: 100px;
+        }
+        form {
+            background: burlywood;
+            padding: 20px;
+            display: inline-block;
+            border-radius: 8px;
+        }
+        input {
+            margin: 10px;
+            padding: 8px;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            background: brown;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>Kitchen Staff Login</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>
